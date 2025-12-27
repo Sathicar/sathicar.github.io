@@ -189,10 +189,10 @@
         <form id="verificationForm">
             <div class="form-group">
                 <label for="dlNumber">Driving License Number *</label>
-                <input 
-                    type="text" 
-                    id="dlNumber" 
-                    name="dlNumber" 
+                <input
+                    type="text"
+                    id="dlNumber"
+                    name="dlNumber"
                     placeholder="Enter DL Number (e.g., HR0619850034761 or HR06198500347612)"
                     required
                     pattern="[A-Z]{2}[0-9]{13,14}"
@@ -202,10 +202,10 @@
 
             <div class="form-group">
                 <label for="dob">Date of Birth *</label>
-                <input 
-                    type="date" 
-                    id="dob" 
-                    name="dob" 
+                <input
+                    type="date"
+                    id="dob"
+                    name="dob"
                     required
                 >
             </div>
@@ -228,8 +228,8 @@
 
     <script>
         const API_CONFIG = {
-            clientId: 'fafcc23cda',
-            clientSecret: '3319435ecc9249e3b46f34f83c386674',
+            clientId: '85493b5f03',
+            clientSecret: 'ec0397d9b33949b59dfeaf99f0fba6d4',
             baseUrl: 'https://production.deepvue.tech/v1'
         };
 
@@ -369,7 +369,7 @@
         function displayResult(data, isError = false) {
             const resultDiv = document.getElementById('result');
             resultDiv.style.display = 'block';
-            
+
             if (isError) {
                 resultDiv.className = 'result error';
                 resultDiv.innerHTML = `
@@ -380,88 +380,88 @@
             }
 
             resultDiv.className = 'result success';
-            
+
             let html = '<h3>✅ Verification Successful</h3>';
-            
+
             // Handle array response from DeepVue API
             if (Array.isArray(data) && data[0]) {
                 const result = data[0];
                 const sourceOutput = result.result?.source_output;
-                
+
                 if (sourceOutput) {
                     // Personal Information
                     html += '<h4 style="margin: 20px 0 10px 0; color: #667eea;">👤 Personal Information</h4>';
-                    
+
                     if (sourceOutput.name) {
                         html += '<div class="result-item">';
                         html += `<span class="result-label">Name:</span>`;
                         html += `<span class="result-value">${sourceOutput.name}</span>`;
                         html += '</div>';
                     }
-                    
+
                     if (sourceOutput.relatives_name) {
                         html += '<div class="result-item">';
                         html += `<span class="result-label">Father's Name:</span>`;
                         html += `<span class="result-value">${sourceOutput.relatives_name}</span>`;
                         html += '</div>';
                     }
-                    
+
                     if (sourceOutput.dob) {
                         html += '<div class="result-item">';
                         html += `<span class="result-label">Date of Birth:</span>`;
                         html += `<span class="result-value">${new Date(sourceOutput.dob).toLocaleDateString('en-IN')}</span>`;
                         html += '</div>';
                     }
-                    
+
                     if (sourceOutput.gender) {
                         html += '<div class="result-item">';
                         html += `<span class="result-label">Gender:</span>`;
                         html += `<span class="result-value">${sourceOutput.gender}</span>`;
                         html += '</div>';
                     }
-                    
+
                     if (sourceOutput.address) {
                         html += '<div class="result-item">';
                         html += `<span class="result-label">Address:</span>`;
                         html += `<span class="result-value">${sourceOutput.address}</span>`;
                         html += '</div>';
                     }
-                    
+
                     // License Information
                     html += '<h4 style="margin: 20px 0 10px 0; color: #667eea;">🚗 License Information</h4>';
-                    
+
                     if (sourceOutput.id_number) {
                         html += '<div class="result-item">';
                         html += `<span class="result-label">License Number:</span>`;
                         html += `<span class="result-value">${sourceOutput.id_number}</span>`;
                         html += '</div>';
                     }
-                    
+
                     if (sourceOutput.issuing_rto_name) {
                         html += '<div class="result-item">';
                         html += `<span class="result-label">Issuing RTO:</span>`;
                         html += `<span class="result-value">${sourceOutput.issuing_rto_name}</span>`;
                         html += '</div>';
                     }
-                    
+
                     if (sourceOutput.date_of_issue) {
                         html += '<div class="result-item">';
                         html += `<span class="result-label">Date of Issue:</span>`;
                         html += `<span class="result-value">${new Date(sourceOutput.date_of_issue).toLocaleDateString('en-IN')}</span>`;
                         html += '</div>';
                     }
-                    
+
                     // Validity Information
                     if (sourceOutput.nt_validity_from || sourceOutput.nt_validity_to) {
                         html += '<h4 style="margin: 20px 0 10px 0; color: #667eea;">📅 Validity Information</h4>';
-                        
+
                         if (sourceOutput.nt_validity_from) {
                             html += '<div class="result-item">';
                             html += `<span class="result-label">Valid From:</span>`;
                             html += `<span class="result-value">${new Date(sourceOutput.nt_validity_from).toLocaleDateString('en-IN')}</span>`;
                             html += '</div>';
                         }
-                        
+
                         if (sourceOutput.nt_validity_to) {
                             html += '<div class="result-item">';
                             html += `<span class="result-label">Valid Till:</span>`;
@@ -469,11 +469,11 @@
                             html += '</div>';
                         }
                     }
-                    
+
                     // COV Details (Class of Vehicle)
                     if (sourceOutput.cov_details && sourceOutput.cov_details.length > 0) {
                         html += '<h4 style="margin: 20px 0 10px 0; color: #667eea;">🚙 Vehicle Classes (COV)</h4>';
-                        
+
                         const covDescriptions = {
                             'LMV': 'Light Motor Vehicle (Car)',
                             'MCWG': 'Motorcycle With Gear',
@@ -482,7 +482,7 @@
                             'TRANS': 'Transport Vehicle',
                             'PSV': 'Public Service Vehicle'
                         };
-                        
+
                         sourceOutput.cov_details.forEach((cov, index) => {
                             html += '<div class="result-item">';
                             html += `<span class="result-label">${cov.cov}:</span>`;
@@ -490,7 +490,7 @@
                             html += '</div>';
                         });
                     }
-                    
+
                     // Status
                     html += '<div class="result-item" style="margin-top: 20px; padding-top: 15px; border-top: 2px solid #e0e0e0;">';
                     html += `<span class="result-label">Verification Status:</span>`;
